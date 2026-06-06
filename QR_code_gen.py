@@ -1,7 +1,7 @@
 import qrcode
 
-# Enter url of any website here.
-input_URL = "https://github.com/jishnutej1804"
+# Take URL input from the user
+input_URL = input("Enter the URL: ")
 
 qr = qrcode.QRCode(
     version=1,
@@ -13,8 +13,9 @@ qr = qrcode.QRCode(
 qr.add_data(input_URL)
 qr.make(fit=True)
 
-# convert into image
+# Convert into image
 img = qr.make_image(fill_color="red", back_color="white")
 img.save("url_qrcode.png")
 
-print(qr.data_list)
+print("QR Code generated for:", input_URL)
+
